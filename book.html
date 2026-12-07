@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book a wash | Sightline Window Cleaning</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body><header class="top"><nav><a class="nav-link" href="/#pricing">Pricing</a><a class="brand" href="/">Sightline <span>Window Cleaning</span></a><a class="nav-cta" href="/book.html">Book a wash</a></nav></header><section class="band"><div class="band-in"><h1>Book a wash</h1><p class="lead">Choose your windows and a day. You'll get a text or email that we received your request. We confirm your day, time, and final price when we arrive. You pay after the job.</p></div></section><main>
+<form method="post" action="/api/book" id="book-form">
+
+<section class="fsec"><h2 class="fh">1. Your windows</h2>
+<div class="quote" data-quote data-prefill>
+<div class="q-layout">
+<div class="q-controls">
+<fieldset class="seg-wrap"><legend>Property</legend>
+<div class="seg"><label><input type="radio" name="property" value="residential" checked><span>Residential</span></label><label><input type="radio" name="property" value="commercial"><span>Commercial</span></label></div></fieldset>
+<fieldset class="seg-wrap"><legend>Service</legend>
+<div class="seg"><label><input type="radio" name="service" value="exterior" checked><span>Exterior</span></label><label><input type="radio" name="service" value="interior"><span>Interior<em>Soon</em></span></label></div></fieldset>
+<fieldset class="seg-wrap"><legend data-height-legend>Home height</legend>
+<div class="seg"><label><input type="radio" name="stories" value="1" checked><span>1 story</span></label><label><input type="radio" name="stories" value="2"><span>2 story</span></label><label><input type="radio" name="stories" value="3"><span>3 story<em>Soon</em></span></label></div></fieldset>
+<div class="q-sliders" data-sliders>
+<div class="q-row"><div class="q-top"><label for="q-small">Small windows</label><output data-out="small" for="q-small">2</output></div><input type="range" id="q-small" name="small" min="0" max="40" value="2"></div>
+<div class="q-row"><div class="q-top"><label for="q-standard">Standard / large windows</label><output data-out="standard" for="q-standard">10</output></div><input type="range" id="q-standard" name="standard" min="0" max="40" value="10"></div>
+</div>
+<div class="q-soon" data-soon hidden><b>Coming soon</b><p data-soon-text></p></div>
+</div>
+<div class="q-action"><div class="q-result" aria-live="polite"><span>Estimate</span><b data-out="price">$0</b><s data-out="was" hidden></s></div>
+<div class="promo"><label for="promo">Promo code</label><div class="promo-row"><input id="promo" name="promo" data-promo-input autocomplete="off" maxlength="30"><button type="button" data-promo-apply>Apply</button></div><p class="promo-msg" data-promo-msg role="status"></p></div></div>
+</div>
+<p class="scope">Exterior cleaning. Screens and tracks you can reach from the outside are included. Nothing requires entering your home.</p></div></section>
+
+<section class="fsec"><h2 class="fh">2. Pick a day and time</h2>
+<div class="sched" id="sched">
+<div class="sched-in">
+<div class="cal">
+<div class="cal-head"><button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&#8249;</button><div class="cal-title" id="cal-title" aria-live="polite"></div><button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&#8250;</button></div>
+<div class="cal-grid" id="cal-grid"></div>
+</div>
+<div class="times"><div class="times-head" id="times-head">Pick a day to see times</div><div class="time-list" id="time-list"></div></div>
+</div>
+<input type="hidden" name="pref_date" id="pref_date"><input type="hidden" name="pref_time" id="pref_time">
+</div>
+<p class="sched-msg" id="sched-msg" role="status"></p>
+<p class="fine">Monday to Friday. Grayed-out days and times aren't available.</p>
+</section>
+
+<section class="fsec"><h2 class="fh">3. Your details</h2>
+<div class="fields">
+<label>Name<input name="name" autocomplete="name" required></label>
+<div class="row"><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+<label>Address (Boise, Eagle, or Meridian)<input name="address" autocomplete="street-address" required></label>
+<label>Notes (gates, pets, anything we should know)<textarea name="notes" rows="3"></textarea></label>
+</div>
+</section>
+
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn big" id="submit">Book a wash</button>
+<p class="fine center">We don't confirm by text or email. Your day, time, and final price are confirmed when we arrive for the job. You pay after the job. By booking, you agree to get a text or email about this booking.</p>
+</form></main>
+<script src="/pricing.js"></script><script src="/estimator.js"></script><script src="/scheduler.js"></script>
+<script>
+(function () {
+  var quote = document.querySelector('[data-quote]');
+  var submit = document.getElementById('submit');
+  function ready() { return !!(quote.quoteState && quote.quoteState.ready); }
+  submit.disabled = !ready();
+  quote.addEventListener('quotechange', function () { submit.disabled = !ready(); });
+  document.getElementById('book-form').addEventListener('submit', function (e) { if (!ready()) { e.preventDefault(); } });
+})();
+</script></body></html>
