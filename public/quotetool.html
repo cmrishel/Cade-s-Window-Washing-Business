@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sightline Quote" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#020617" />
 
   <!-- Inline SVG App Icon for Home Screen -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%230369a1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='26' y='26' width='76' height='76' rx='10' fill='none' stroke='white' stroke-width='7'/%3E%3Cline x1='64' y1='26' x2='64' y2='102' stroke='white' stroke-width='6'/%3E%3Cline x1='26' y1='64' x2='102' y2='64' stroke='white' stroke-width='6'/%3E%3Cpath d='M36 44 L48 36 M74 82 L88 72' stroke='%23bae6fd' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -18,12 +18,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
@@ -38,11 +39,6 @@
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: contain;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -54,40 +50,43 @@
     .safe-bottom {
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
+    .swipe-zone {
+      touch-action: pan-y;
+    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen antialiased pb-28 lg:pb-10">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased pb-28 lg:pb-10">
 
   <!-- Top App Bar -->
-  <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md">
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center shadow-inner shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center shadow-lg shadow-sky-900/40 shrink-0">
           <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Sightline Window Cleaning</h1>
-          <p class="text-[11px] text-sky-300 font-medium truncate">D2D Instant Pane Quoter</p>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">Sightline Window Cleaning</h1>
+          <p class="text-[11px] text-sky-400 font-medium truncate">D2D Instant Pane Quoter</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="btn-install-guide" type="button" title="Save to Phone Home Screen"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold transition">
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-semibold transition">
           <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Save to Phone</span>
         </button>
         <button id="btn-history" type="button" title="Saved Quotes"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-semibold transition">
           <i data-lucide="clock" class="w-3.5 h-3.5"></i>
           <span id="history-badge" class="bg-sky-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">0</span>
         </button>
         <button id="btn-settings" type="button" title="Edit Pricing Rates"
-          class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+          class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 transition">
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
         </button>
         <button id="btn-reset" type="button" title="Clear Current Quote"
-          class="p-2 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-200 transition">
+          class="p-2 rounded-lg bg-slate-900 hover:bg-rose-950/70 border border-slate-800 hover:border-rose-700/60 text-slate-200 hover:text-rose-300 transition">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
         </button>
       </div>
@@ -101,10 +100,10 @@
     <div class="lg:col-span-7 space-y-4">
 
       <!-- 1. Service Type -->
-      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+      <section class="bg-slate-900 rounded-2xl p-4 shadow-lg border border-slate-800">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Cleaning Scope</span>
-          <span id="rate-pill" class="text-xs font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Cleaning Scope</span>
+          <span id="rate-pill" class="text-xs font-semibold text-sky-300 bg-sky-500/15 px-2.5 py-0.5 rounded-full border border-sky-500/30">
             $5.00 / pane
           </span>
         </div>
@@ -113,159 +112,159 @@
           <button type="button" data-scope="outside"
             class="scope-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border-2 text-center transition">
             <span class="text-xs sm:text-sm font-bold">Outside Only</span>
-            <span class="text-[11px] opacity-80 font-medium">$3 / pane</span>
+            <span id="lbl-scope-outside" class="text-[11px] opacity-80 font-medium">$3 / pane</span>
           </button>
           <button type="button" data-scope="inside"
             class="scope-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border-2 text-center transition">
             <span class="text-xs sm:text-sm font-bold">Inside Only</span>
-            <span class="text-[11px] opacity-80 font-medium">$3 / pane</span>
+            <span id="lbl-scope-inside" class="text-[11px] opacity-80 font-medium">$3 / pane</span>
           </button>
           <button type="button" data-scope="both"
             class="scope-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border-2 text-center transition">
             <span class="text-xs sm:text-sm font-bold">Both Sides</span>
-            <span class="text-[11px] opacity-80 font-medium">$5 / pane</span>
+            <span id="lbl-scope-both" class="text-[11px] opacity-80 font-medium">$5 / pane</span>
           </button>
         </div>
       </section>
 
       <!-- 2. Pane Counts -->
-      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-4">
+      <section class="bg-slate-900 rounded-2xl p-4 shadow-lg border border-slate-800 space-y-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Pane Count</span>
-          <span class="text-xs text-slate-500 font-medium">Total: <strong id="total-panes-label" class="text-slate-900">0 panes</strong></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Pane Count</span>
+          <span class="text-xs text-slate-400 font-medium">Total: <strong id="total-panes-label" class="text-white">0 panes</strong></span>
         </div>
 
         <!-- Ground / Standard Panes -->
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div>
-              <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <i data-lucide="layout-grid" class="w-4 h-4 text-sky-600"></i>
+              <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                <i data-lucide="layout-grid" class="w-4 h-4 text-sky-400"></i>
                 Ground / Standard Panes
               </div>
-              <div class="text-xs text-slate-500" id="ground-rate-desc">$5.00 per pane</div>
+              <div class="text-xs text-slate-400" id="ground-rate-desc">$5.00 per pane</div>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-step="groundPanes:-1"
-                class="counter-btn w-10 h-10 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 active:scale-95 flex items-center justify-center font-bold text-lg text-slate-700 shadow-sm">−</button>
+                class="counter-btn w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 active:scale-95 flex items-center justify-center font-bold text-lg text-slate-200">−</button>
               <input id="input-groundPanes" type="number" min="0" inputmode="numeric" value="0"
-                class="w-16 h-10 text-center font-extrabold text-lg bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                class="w-16 h-10 text-center font-extrabold text-lg bg-slate-900 border border-slate-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
               <button type="button" data-step="groundPanes:1"
-                class="counter-btn w-10 h-10 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 flex items-center justify-center font-bold text-lg text-white shadow-sm">+</button>
+                class="counter-btn w-10 h-10 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 flex items-center justify-center font-bold text-lg text-slate-950 shadow-sm">+</button>
             </div>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[11px] font-semibold text-slate-400 mr-1">Quick add:</span>
-            <button type="button" data-step="groundPanes:2" class="quick-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-sky-400">+2</button>
-            <button type="button" data-step="groundPanes:5" class="quick-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-sky-400">+5</button>
-            <button type="button" data-step="groundPanes:10" class="quick-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-sky-400">+10</button>
-            <button type="button" data-step="groundPanes:20" class="quick-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-sky-400">+20</button>
+            <span class="text-[11px] font-semibold text-slate-500 mr-1">Quick add:</span>
+            <button type="button" data-step="groundPanes:2" class="quick-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:border-sky-500 hover:text-sky-300">+2</button>
+            <button type="button" data-step="groundPanes:5" class="quick-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:border-sky-500 hover:text-sky-300">+5</button>
+            <button type="button" data-step="groundPanes:10" class="quick-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:border-sky-500 hover:text-sky-300">+10</button>
+            <button type="button" data-step="groundPanes:20" class="quick-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:border-sky-500 hover:text-sky-300">+20</button>
           </div>
         </div>
 
         <!-- Ladder Required Panes -->
-        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+        <div class="p-3.5 rounded-xl bg-amber-950/25 border border-amber-500/30">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div>
-              <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-600"></i>
+              <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-400"></i>
                 Ladder Required Panes
-                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900">+25%</span>
+                <span id="lbl-ladder-badge" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">+25%</span>
               </div>
-              <div class="text-xs text-slate-600" id="ladder-rate-desc">$6.25 per pane</div>
+              <div class="text-xs text-amber-200/70" id="ladder-rate-desc">$6.25 per pane</div>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-step="ladderPanes:-1"
-                class="counter-btn w-10 h-10 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 active:scale-95 flex items-center justify-center font-bold text-lg text-slate-700 shadow-sm">−</button>
+                class="counter-btn w-10 h-10 rounded-xl bg-slate-800 border border-amber-500/40 hover:bg-slate-700 active:scale-95 flex items-center justify-center font-bold text-lg text-slate-200">−</button>
               <input id="input-ladderPanes" type="number" min="0" inputmode="numeric" value="0"
-                class="w-16 h-10 text-center font-extrabold text-lg bg-white border border-amber-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                class="w-16 h-10 text-center font-extrabold text-lg bg-slate-900 border border-amber-500/40 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400" />
               <button type="button" data-step="ladderPanes:1"
-                class="counter-btn w-10 h-10 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 flex items-center justify-center font-bold text-lg text-white shadow-sm">+</button>
+                class="counter-btn w-10 h-10 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 flex items-center justify-center font-bold text-lg text-slate-950 shadow-sm">+</button>
             </div>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[11px] font-semibold text-amber-700/70 mr-1">Quick add:</span>
-            <button type="button" data-step="ladderPanes:2" class="quick-btn px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-xs font-semibold text-slate-700 hover:border-amber-400">+2</button>
-            <button type="button" data-step="ladderPanes:5" class="quick-btn px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-xs font-semibold text-slate-700 hover:border-amber-400">+5</button>
-            <button type="button" data-step="ladderPanes:10" class="quick-btn px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-xs font-semibold text-slate-700 hover:border-amber-400">+10</button>
+            <span class="text-[11px] font-semibold text-amber-300/60 mr-1">Quick add:</span>
+            <button type="button" data-step="ladderPanes:2" class="quick-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-xs font-semibold text-amber-200 hover:border-amber-400">+2</button>
+            <button type="button" data-step="ladderPanes:5" class="quick-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-xs font-semibold text-amber-200 hover:border-amber-400">+5</button>
+            <button type="button" data-step="ladderPanes:10" class="quick-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-xs font-semibold text-amber-200 hover:border-amber-400">+10</button>
           </div>
         </div>
       </section>
 
       <!-- 3. Add-Ons & Specialty Windows -->
-      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+      <section class="bg-slate-900 rounded-2xl p-4 shadow-lg border border-slate-800 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Add-Ons & Specialty</span>
-          <span id="addons-total-pill" class="text-xs font-semibold text-slate-600">+$0.00</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">3. Add-Ons & Specialty</span>
+          <span id="addons-total-pill" class="text-xs font-semibold text-sky-300">+$0.00</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <!-- Track & Sills -->
-          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-slate-800">Tracks & Sills</div>
-              <div class="text-xs text-slate-500" id="lbl-trackRate">$2.50 each</div>
+              <div class="text-sm font-bold text-white">Tracks & Sills</div>
+              <div class="text-xs text-slate-400" id="lbl-trackRate">$2.00 each</div>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" data-step="tracks:-1" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">−</button>
+              <button type="button" data-step="tracks:-1" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold text-slate-200">−</button>
               <input id="input-tracks" type="number" min="0" inputmode="numeric" value="0"
-                class="w-11 h-8 text-center font-bold text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <button type="button" data-step="tracks:1" class="w-8 h-8 rounded-lg bg-sky-100 hover:bg-sky-200 font-bold text-sky-700">+</button>
+                class="w-11 h-8 text-center font-bold text-sm bg-slate-900 border border-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="button" data-step="tracks:1" class="w-8 h-8 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 font-bold text-sky-300">+</button>
             </div>
           </div>
 
           <!-- Screen Clean -->
-          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-slate-800">Screen Clean</div>
-              <div class="text-xs text-slate-500" id="lbl-screenRate">$1.50 each</div>
+              <div class="text-sm font-bold text-white">Screen Clean</div>
+              <div class="text-xs text-slate-400" id="lbl-screenRate">$1.00 each</div>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" data-step="screens:-1" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">−</button>
+              <button type="button" data-step="screens:-1" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold text-slate-200">−</button>
               <input id="input-screens" type="number" min="0" inputmode="numeric" value="0"
-                class="w-11 h-8 text-center font-bold text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <button type="button" data-step="screens:1" class="w-8 h-8 rounded-lg bg-sky-100 hover:bg-sky-200 font-bold text-sky-700">+</button>
+                class="w-11 h-8 text-center font-bold text-sm bg-slate-900 border border-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="button" data-step="screens:1" class="w-8 h-8 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 font-bold text-sky-300">+</button>
             </div>
           </div>
 
           <!-- French Pane Windows -->
-          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-slate-800">French Pane</div>
-              <div class="text-xs text-slate-500" id="lbl-frenchRate">+$2.00 / window</div>
+              <div class="text-sm font-bold text-white">French Pane</div>
+              <div class="text-xs text-slate-400" id="lbl-frenchRate">+$2.00 / window</div>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" data-step="french:-1" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">−</button>
+              <button type="button" data-step="french:-1" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold text-slate-200">−</button>
               <input id="input-french" type="number" min="0" inputmode="numeric" value="0"
-                class="w-11 h-8 text-center font-bold text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <button type="button" data-step="french:1" class="w-8 h-8 rounded-lg bg-sky-100 hover:bg-sky-200 font-bold text-sky-700">+</button>
+                class="w-11 h-8 text-center font-bold text-sm bg-slate-900 border border-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="button" data-step="french:1" class="w-8 h-8 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 font-bold text-sky-300">+</button>
             </div>
           </div>
 
           <!-- Hard Water Removal -->
-          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+          <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-slate-800">Hard Water</div>
-              <div class="text-xs text-slate-500" id="lbl-hardWaterRate">$10.00 / window</div>
+              <div class="text-sm font-bold text-white">Hard Water</div>
+              <div class="text-xs text-slate-400" id="lbl-hardWaterRate">$10.00 / window</div>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" data-step="hardWater:-1" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">−</button>
+              <button type="button" data-step="hardWater:-1" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold text-slate-200">−</button>
               <input id="input-hardWater" type="number" min="0" inputmode="numeric" value="0"
-                class="w-11 h-8 text-center font-bold text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <button type="button" data-step="hardWater:1" class="w-8 h-8 rounded-lg bg-sky-100 hover:bg-sky-200 font-bold text-sky-700">+</button>
+                class="w-11 h-8 text-center font-bold text-sm bg-slate-900 border border-slate-700 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <button type="button" data-step="hardWater:1" class="w-8 h-8 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 font-bold text-sky-300">+</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- 4. Service Frequency -->
-      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+      <section class="bg-slate-900 rounded-2xl p-4 shadow-lg border border-slate-800">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">4. Cleaning Plan & Discount</span>
-          <span class="text-[11px] font-medium text-slate-500">Per-visit savings</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">4. Cleaning Plan & Discount</span>
+          <span id="lbl-base-floor-note" class="text-[11px] font-medium text-slate-400">$125 min on all plans</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button type="button" data-freq="once"
             class="freq-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 text-center transition">
             <span class="text-xs sm:text-sm font-bold">One-Time</span>
@@ -273,36 +272,46 @@
             <span id="tier-price-once" class="mt-1 text-sm font-extrabold">$0</span>
           </button>
 
+          <button type="button" data-freq="annual"
+            class="freq-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 text-center transition">
+            <span class="text-xs sm:text-sm font-bold">Annual</span>
+            <span id="lbl-freq-annual" class="text-[11px] font-semibold text-emerald-400">-$25 / visit</span>
+            <span id="tier-price-annual" class="mt-1 text-sm font-extrabold">$0</span>
+          </button>
+
           <button type="button" data-freq="biannual"
-            class="freq-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 text-center transition relative">
+            class="freq-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 text-center transition">
             <span class="text-xs sm:text-sm font-bold">Biannual</span>
-            <span class="text-[11px] font-semibold text-emerald-600">-$50 / visit</span>
+            <span id="lbl-freq-biannual" class="text-[11px] font-semibold text-emerald-400">-$50 / visit</span>
             <span id="tier-price-biannual" class="mt-1 text-sm font-extrabold">$0</span>
           </button>
 
           <button type="button" data-freq="quarterly"
             class="freq-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 text-center transition relative">
-            <span class="absolute -top-2 right-1.5 bg-emerald-600 text-white text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full">Best Value</span>
+            <span class="absolute -top-2 right-1.5 bg-emerald-500 text-slate-950 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full">Best Value</span>
             <span class="text-xs sm:text-sm font-bold">Quarterly</span>
-            <span class="text-[11px] font-semibold text-emerald-600">-$75 / visit</span>
+            <span id="lbl-freq-quarterly" class="text-[11px] font-semibold text-emerald-400">-$100 / visit</span>
             <span id="tier-price-quarterly" class="mt-1 text-sm font-extrabold">$0</span>
           </button>
         </div>
       </section>
 
-      <!-- Optional Customer Note -->
-      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-        <label for="input-customer" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-          Customer / Address Note (Optional)
-        </label>
-        <input id="input-customer" type="text" placeholder="e.g., 412 Maple St — Sarah"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      <!-- Customer Name -->
+      <section class="bg-slate-900 rounded-2xl p-4 shadow-lg border border-slate-800">
+        <div class="flex items-center justify-between mb-2">
+          <label for="input-customer" class="block text-xs font-bold uppercase tracking-wider text-slate-400">
+            Customer Name
+          </label>
+          <span id="sheet-sync-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Sheet Sync: Off</span>
+        </div>
+        <input id="input-customer" type="text" placeholder="e.g., Sarah"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
       </section>
     </div>
 
     <!-- RIGHT COLUMN: Live Quote Summary Card -->
     <div class="lg:col-span-5">
-      <div class="lg:sticky lg:top-20 bg-slate-900 text-white rounded-2xl p-5 shadow-xl border border-slate-800">
+      <div class="lg:sticky lg:top-20 bg-gradient-to-b from-slate-900 to-slate-900/95 text-white rounded-2xl p-5 shadow-2xl border border-slate-800">
         <div class="flex items-start justify-between gap-2 pb-4 border-b border-slate-800">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Live Estimate</span>
@@ -310,7 +319,7 @@
             <p id="summary-customer-line" class="text-xs text-slate-400 mt-0.5 hidden"></p>
           </div>
           <div class="text-right">
-            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" id="summary-final-total">$0.00</div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight" id="summary-final-total">$0</div>
             <div id="summary-freq-badge" class="text-[11px] font-semibold text-emerald-400 mt-0.5">One-Time Visit</div>
           </div>
         </div>
@@ -326,20 +335,20 @@
             <span>Calculated Subtotal</span>
             <span id="summary-raw-subtotal" class="font-semibold">$0.00</span>
           </div>
-          <div id="row-minimum-applied" class="flex justify-between text-sky-300 hidden">
-            <span>Base Minimum ($125)</span>
-            <span id="summary-min-bump" class="font-semibold">Applied</span>
-          </div>
           <div id="row-freq-discount" class="flex justify-between text-emerald-400 hidden">
             <span id="summary-discount-label">Plan Discount</span>
             <span id="summary-discount-amount" class="font-bold">-$0.00</span>
+          </div>
+          <div id="row-minimum-applied" class="flex justify-between text-sky-300 hidden">
+            <span id="lbl-summary-min">Base Minimum ($125)</span>
+            <span id="summary-min-bump" class="font-semibold">$125</span>
           </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="grid grid-cols-2 gap-2.5 pt-2">
           <button id="btn-present" type="button"
-            class="col-span-2 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-900/40 active:scale-[0.99] transition">
+            class="col-span-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-900/40 active:scale-[0.99] transition">
             <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
             Present Quote to Homeowner
           </button>
@@ -359,17 +368,17 @@
   </main>
 
   <!-- Mobile Sticky Bottom Bar -->
-  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur border-t border-slate-800 px-4 pt-2.5 safe-bottom shadow-2xl">
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur border-t border-slate-800 px-4 pt-2.5 safe-bottom shadow-2xl">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
       <div>
         <div class="text-[11px] font-semibold text-sky-400 uppercase tracking-wider" id="mobile-bar-sub">One-Time • 0 panes</div>
-        <div class="text-2xl font-extrabold text-white leading-tight" id="mobile-bar-total">$0.00</div>
+        <div class="text-2xl font-extrabold text-white leading-tight" id="mobile-bar-total">$0</div>
       </div>
       <div class="flex items-center gap-2">
         <button id="btn-mobile-copy" type="button" class="p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700">
           <i data-lucide="copy" class="w-5 h-5"></i>
         </button>
-        <button id="btn-mobile-present" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm flex items-center gap-1.5 shadow-md">
+        <button id="btn-mobile-present" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm flex items-center gap-1.5 shadow-md">
           <i data-lucide="eye" class="w-4 h-4"></i>
           Present
         </button>
@@ -377,29 +386,58 @@
     </div>
   </div>
 
-  <!-- MODAL: Customer Presentation View -->
-  <div id="modal-present" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.15s_ease-out]">
-      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-900 text-white p-6 text-center relative">
-        <button id="close-present" type="button" class="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white">
+  <!-- MODAL: Customer Presentation View (Swipeable + Big Quote) -->
+  <div id="modal-present" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div id="present-swipe-area" class="swipe-zone bg-slate-900 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-800 flex flex-col max-h-[94vh]">
+
+      <!-- Header -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950 text-white px-5 pt-5 pb-4 text-center relative border-b border-slate-800">
+        <button id="close-present" type="button" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold mb-2">
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold mb-2">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           Sightline Window Cleaning
         </div>
-        <h3 class="text-lg font-bold" id="present-subtitle">Your Custom Home Quote</h3>
+
+        <h3 class="text-lg font-extrabold text-white" id="present-subtitle">Your Custom Home Quote</h3>
+
+        <!-- Big Featured Price -->
+        <div class="mt-2 mb-1 flex items-center justify-center gap-3">
+          <button id="present-prev" type="button" aria-label="Previous option"
+            class="p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <div id="present-big-price" class="text-5xl sm:text-6xl font-black tracking-tight text-white">$0</div>
+            <div id="present-big-freq" class="text-xs font-bold uppercase tracking-wider text-sky-400 mt-1">One-Time Visit</div>
+          </div>
+          <button id="present-next" type="button" aria-label="Next option"
+            class="p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 transition">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
         <p id="present-details" class="text-xs text-slate-300 mt-1"></p>
+
+        <!-- Swipe Tabs -->
+        <div id="present-slide-pills" class="mt-3 flex items-center justify-center gap-1.5 flex-wrap"></div>
+        <div class="text-[10px] text-slate-400 mt-1.5 flex items-center justify-center gap-1">
+          <i data-lucide="move-horizontal" class="w-3 h-3"></i>
+          Swipe left or right to compare options
+        </div>
       </div>
 
-      <div class="p-5 space-y-3">
-        <div id="present-tiers" class="space-y-2.5"></div>
-        <p class="text-[11px] text-center text-slate-400 pt-1">Includes streak-free guarantee & spotless frame wipe-down.</p>
-        <div class="grid grid-cols-2 gap-2 pt-2">
-          <button id="present-copy" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5">
+      <!-- Plans Comparison -->
+      <div class="p-4 sm:p-5 space-y-2.5 overflow-y-auto">
+        <div id="present-tiers" class="space-y-2"></div>
+        <p class="text-[11px] text-center text-slate-400 pt-1">Includes streak-free guarantee &amp; spotless frame wipe-down.</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="present-copy" type="button" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs flex items-center justify-center gap-1.5">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Quote
           </button>
-          <button id="present-save" type="button" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+          <button id="present-save" type="button" class="py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
             <i data-lucide="check" class="w-3.5 h-3.5"></i> Save Quote
           </button>
         </div>
@@ -408,100 +446,128 @@
   </div>
 
   <!-- MODAL: Add to Home Screen Guide -->
-  <div id="modal-install" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+  <div id="modal-install" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 text-slate-200">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="smartphone" class="w-5 h-5 text-sky-600"></i>
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5 text-sky-400"></i>
           Save to Phone Home Screen
         </h3>
-        <button id="close-install" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button id="close-install" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="space-y-3 text-xs sm:text-sm text-slate-600">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="font-bold text-slate-900 mb-1">iPhone / iPad (Safari)</div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="font-bold text-white mb-1">iPhone / iPad (Safari)</div>
           <ol class="list-decimal list-inside space-y-1">
-            <li>Open this page in <strong>Safari</strong>.</li>
+            <li>Open your hosted link in <strong>Safari</strong>.</li>
             <li>Tap the <strong>Share</strong> icon (square with upward arrow).</li>
             <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
           </ol>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="font-bold text-slate-900 mb-1">Android (Chrome)</div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="font-bold text-white mb-1">Android (Chrome)</div>
           <ol class="list-decimal list-inside space-y-1">
-            <li>Open this page in <strong>Chrome</strong>.</li>
+            <li>Open your hosted link in <strong>Chrome</strong>.</li>
             <li>Tap the <strong>⋮ Menu</strong> in the top-right corner.</li>
             <li>Tap <strong>Add to Home screen</strong> (or Install app).</li>
           </ol>
         </div>
       </div>
-      <button id="btn-install-ok" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Got it</button>
+      <button id="btn-install-ok" type="button" class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-sm">Got it</button>
     </div>
   </div>
 
   <!-- MODAL: Rate Settings -->
-  <div id="modal-settings" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4 text-slate-200">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-600"></i>
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-400"></i>
           Pricing Rules
         </h3>
-        <button id="close-settings" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button id="close-settings" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="grid grid-cols-2 gap-3 text-xs">
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">One Side ($/pane)</label>
-          <input id="set-oneSide" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">One Side ($/pane)</label>
+          <input id="set-oneSide" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Both Sides ($/pane)</label>
-          <input id="set-bothSides" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Both Sides ($/pane)</label>
+          <input id="set-bothSides" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Ladder Markup (%)</label>
-          <input id="set-ladderPct" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Ladder Markup (%)</label>
+          <input id="set-ladderPct" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Base Minimum ($)</label>
-          <input id="set-basePrice" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Base Minimum ($)</label>
+          <input id="set-basePrice" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Tracks & Sills ($)</label>
-          <input id="set-trackRate" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Tracks & Sills ($)</label>
+          <input id="set-trackRate" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Screen Clean ($)</label>
-          <input id="set-screenRate" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Screen Clean ($)</label>
+          <input id="set-screenRate" type="number" step="0.25" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">French Pane (+$)</label>
-          <input id="set-frenchRate" type="number" step="0.5" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">French Pane (+$)</label>
+          <input id="set-frenchRate" type="number" step="0.5" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Hard Water ($/win)</label>
-          <input id="set-hardWaterRate" type="number" step="1" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Hard Water ($/win)</label>
+          <input id="set-hardWaterRate" type="number" step="1" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Biannual Off ($)</label>
-          <input id="set-biannualOff" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Annual Off ($)</label>
+          <input id="set-annualOff" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-600 mb-1">Quarterly Off ($)</label>
-          <input id="set-quarterlyOff" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          <label class="block font-semibold text-slate-400 mb-1">Biannual Off ($)</label>
+          <input id="set-biannualOff" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
+        </div>
+        <div class="col-span-2">
+          <label class="block font-semibold text-slate-400 mb-1">Quarterly Off ($)</label>
+          <input id="set-quarterlyOff" type="number" step="5" min="0" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold" />
+        </div>
+        <div class="col-span-2">
+          <label class="block font-semibold text-slate-400 mb-1">Round Final Quote To</label>
+          <select id="set-roundStep" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-bold">
+            <option value="5">Nearest $5 (Recommended)</option>
+            <option value="10">Nearest $10</option>
+            <option value="1">Nearest $1 (Whole Dollar)</option>
+            <option value="0">Exact Cents (No Rounding)</option>
+          </select>
         </div>
       </div>
 
+      <!-- Google Sheet Sync -->
+      <div class="pt-3 border-t border-slate-800 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-white">Google Sheet Sync</span>
+          <button id="btn-copy-apps-script" type="button" class="text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1">
+            <i data-lucide="code-2" class="w-3.5 h-3.5"></i> Copy Apps Script
+          </button>
+        </div>
+        <input id="set-sheetUrl" type="url" placeholder="Paste Apps Script Web App URL (https://script.google.com/...)"
+          class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-xs" />
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Matches <strong>Customer Name</strong> in <em>Window Washing Customers &amp; Appointments</em> to update <strong>Quoted Price</strong>, or adds a new row if not found.
+        </p>
+      </div>
+
       <div class="flex items-center justify-between gap-2 pt-2">
-        <button id="btn-reset-rates" type="button" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+        <button id="btn-reset-rates" type="button" class="px-3 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800">
           Restore Defaults
         </button>
-        <button id="btn-save-rates" type="button" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">
+        <button id="btn-save-rates" type="button" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold">
           Save Rates
         </button>
       </div>
@@ -509,26 +575,26 @@
   </div>
 
   <!-- MODAL: Saved Quotes History -->
-  <div id="modal-history" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <i data-lucide="clock" class="w-4 h-4 text-sky-600"></i>
+  <div id="modal-history" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl max-h-[85vh] flex flex-col text-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="clock" class="w-4 h-4 text-sky-400"></i>
           Saved Doorstep Quotes
         </h3>
-        <button id="close-history" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button id="close-history" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-400">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div id="history-list" class="py-3 space-y-2 overflow-y-auto flex-1"></div>
-      <div class="pt-3 border-t border-slate-200 flex justify-end">
-        <button id="btn-clear-history" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700">Clear All History</button>
+      <div class="pt-3 border-t border-slate-800 flex justify-end">
+        <button id="btn-clear-history" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300">Clear All History</button>
       </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl border border-slate-700"></div>
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-sky-500 text-slate-950 text-xs font-extrabold shadow-xl"></div>
 
   <script>
     const DEFAULT_RATES = {
@@ -536,17 +602,19 @@
       bothSides: 5.00,
       ladderPct: 25,
       basePrice: 125.00,
-      trackRate: 2.50,
-      screenRate: 1.50,
+      trackRate: 2.00,
+      screenRate: 1.00,
       frenchRate: 2.00,
       hardWaterRate: 10.00,
+      annualOff: 25.00,
       biannualOff: 50.00,
-      quarterlyOff: 75.00
+      quarterlyOff: 100.00,
+      roundStep: 5
     };
 
     function loadRates() {
       try {
-        const saved = localStorage.getItem('sightline_rates_v1');
+        const saved = localStorage.getItem('sightline_rates_v2');
         return saved ? { ...DEFAULT_RATES, ...JSON.parse(saved) } : { ...DEFAULT_RATES };
       } catch (e) {
         return { ...DEFAULT_RATES };
@@ -562,6 +630,14 @@
       }
     }
 
+    function loadSheetUrl() {
+      try {
+        return localStorage.getItem('sightline_sheet_url_v1') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
     const state = {
       scope: 'both', // 'outside' | 'inside' | 'both'
       groundPanes: 0,
@@ -570,14 +646,17 @@
       screens: 0,
       french: 0,
       hardWater: 0,
-      frequency: 'once', // 'once' | 'biannual' | 'quarterly'
+      frequency: 'once', // 'once' | 'annual' | 'biannual' | 'quarterly'
       customer: '',
+      presentSlide: 0,
+      sheetUrl: loadSheetUrl(),
       rates: loadRates(),
       history: loadHistory()
     };
 
     const fmt = (n) => '$' + n.toFixed(2);
     const fmtShort = (n) => Number.isInteger(n) ? '$' + n : '$' + n.toFixed(2);
+    const fmtQuote = (n) => (Number(state.rates.roundStep) || 0) >= 1 ? fmtShort(n) : fmt(n);
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -587,43 +666,63 @@
       window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
     }
 
-    function calculateQuote() {
+    function calculateQuote(override = {}) {
       const r = state.rates;
-      const basePaneRate = state.scope === 'both' ? r.bothSides : r.oneSide;
+      const scope = override.scope ?? state.scope;
+      const groundPanes = override.groundPanes ?? state.groundPanes;
+      const ladderPanes = override.ladderPanes ?? state.ladderPanes;
+      const tracks = override.tracks ?? state.tracks;
+      const screens = override.screens ?? state.screens;
+      const french = override.french ?? state.french;
+      const hardWater = override.hardWater ?? state.hardWater;
+
+      const basePaneRate = scope === 'both' ? r.bothSides : r.oneSide;
       const ladderPaneRate = basePaneRate * (1 + r.ladderPct / 100);
 
-      const groundCost = state.groundPanes * basePaneRate;
-      const ladderCost = state.ladderPanes * ladderPaneRate;
-      const tracksCost = state.tracks * r.trackRate;
-      const screensCost = state.screens * r.screenRate;
-      const frenchCost = state.french * r.frenchRate;
-      const hardWaterCost = state.hardWater * r.hardWaterRate;
+      const groundCost = groundPanes * basePaneRate;
+      const ladderCost = ladderPanes * ladderPaneRate;
+      const tracksCost = tracks * r.trackRate;
+      const screensCost = screens * r.screenRate;
+      const frenchCost = french * r.frenchRate;
+      const hardWaterCost = hardWater * r.hardWaterRate;
 
-      const totalPanes = state.groundPanes + state.ladderPanes;
+      const totalPanes = groundPanes + ladderPanes;
       const addonsTotal = tracksCost + screensCost + frenchCost + hardWaterCost;
       const rawSubtotal = groundCost + ladderCost + addonsTotal;
 
       const hasItems = rawSubtotal > 0;
-      const minApplied = hasItems && rawSubtotal < r.basePrice;
-      const effectiveSubtotal = hasItems ? Math.max(rawSubtotal, r.basePrice) : 0;
+
+      const roundPrice = (val) => {
+        const step = Number(r.roundStep) || 0;
+        if (step <= 0) return val;
+        return Math.round(val / step) * step;
+      };
 
       const calcTier = (freq) => {
         if (!hasItems) return 0;
-        const disc = freq === 'biannual' ? r.biannualOff : freq === 'quarterly' ? r.quarterlyOff : 0;
-        return Math.max(0, effectiveSubtotal - disc);
+        const disc =
+          freq === 'annual' ? r.annualOff :
+          freq === 'biannual' ? r.biannualOff :
+          freq === 'quarterly' ? r.quarterlyOff : 0;
+        const afterDisc = Math.max(r.basePrice, rawSubtotal - disc);
+        return Math.max(r.basePrice, roundPrice(afterDisc));
       };
 
       const onceTotal = calcTier('once');
+      const annualTotal = calcTier('annual');
       const biannualTotal = calcTier('biannual');
       const quarterlyTotal = calcTier('quarterly');
 
       const activeDiscount = !hasItems ? 0 :
+        state.frequency === 'annual' ? r.annualOff :
         state.frequency === 'biannual' ? r.biannualOff :
         state.frequency === 'quarterly' ? r.quarterlyOff : 0;
 
       const finalTotal = calcTier(state.frequency);
+      const minApplied = hasItems && (rawSubtotal - activeDiscount) < r.basePrice;
 
       return {
+        scope,
         basePaneRate,
         ladderPaneRate,
         groundCost,
@@ -637,12 +736,14 @@
         rawSubtotal,
         hasItems,
         minApplied,
-        effectiveSubtotal,
         activeDiscount,
         finalTotal,
         onceTotal,
+        annualTotal,
         biannualTotal,
-        quarterlyTotal
+        quarterlyTotal,
+        tracks,
+        screens
       };
     }
 
@@ -655,11 +756,16 @@
         const active = btn.dataset.scope === state.scope;
         btn.className = 'scope-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border-2 text-center transition ' +
           (active
-            ? 'border-sky-600 bg-sky-50 text-sky-900 shadow-sm'
-            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300');
+            ? 'border-sky-500 bg-sky-500/15 text-white shadow-sm'
+            : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200');
       });
 
-      // Dynamic rate labels
+      // Dynamic subheadings synced to Settings
+      document.getElementById('lbl-scope-outside').textContent = `${fmtShort(r.oneSide)} / pane`;
+      document.getElementById('lbl-scope-inside').textContent = `${fmtShort(r.oneSide)} / pane`;
+      document.getElementById('lbl-scope-both').textContent = `${fmtShort(r.bothSides)} / pane`;
+      document.getElementById('lbl-ladder-badge').textContent = `+${r.ladderPct}%`;
+
       document.getElementById('rate-pill').textContent = `${fmt(q.basePaneRate)} / pane`;
       document.getElementById('ground-rate-desc').textContent = `${fmt(q.basePaneRate)} per pane`;
       document.getElementById('ladder-rate-desc').textContent = `${fmt(q.ladderPaneRate)} per pane (+${r.ladderPct}%)`;
@@ -667,6 +773,12 @@
       document.getElementById('lbl-screenRate').textContent = `${fmt(r.screenRate)} each`;
       document.getElementById('lbl-frenchRate').textContent = `+${fmt(r.frenchRate)} / window`;
       document.getElementById('lbl-hardWaterRate').textContent = `${fmt(r.hardWaterRate)} / window`;
+
+      document.getElementById('lbl-freq-annual').textContent = `-${fmtShort(r.annualOff)} / visit`;
+      document.getElementById('lbl-freq-biannual').textContent = `-${fmtShort(r.biannualOff)} / visit`;
+      document.getElementById('lbl-freq-quarterly').textContent = `-${fmtShort(r.quarterlyOff)} / visit`;
+      document.getElementById('lbl-base-floor-note').textContent = `${fmtShort(r.basePrice)} min on all plans`;
+      document.getElementById('lbl-summary-min').textContent = `Base Minimum (${fmtShort(r.basePrice)})`;
 
       // Sync numeric inputs
       ['groundPanes', 'ladderPanes', 'tracks', 'screens', 'french', 'hardWater'].forEach(key => {
@@ -682,13 +794,14 @@
         const active = btn.dataset.freq === state.frequency;
         btn.className = 'freq-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 text-center transition relative ' +
           (active
-            ? 'border-sky-600 bg-sky-50 text-sky-950 shadow-sm'
-            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300');
+            ? 'border-sky-500 bg-sky-500/15 text-white shadow-sm'
+            : 'border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700');
       });
 
-      document.getElementById('tier-price-once').textContent = fmtShort(q.onceTotal);
-      document.getElementById('tier-price-biannual').textContent = fmtShort(q.biannualTotal);
-      document.getElementById('tier-price-quarterly').textContent = fmtShort(q.quarterlyTotal);
+      document.getElementById('tier-price-once').textContent = fmtQuote(q.onceTotal);
+      document.getElementById('tier-price-annual').textContent = fmtQuote(q.annualTotal);
+      document.getElementById('tier-price-biannual').textContent = fmtQuote(q.biannualTotal);
+      document.getElementById('tier-price-quarterly').textContent = fmtQuote(q.quarterlyTotal);
 
       // Summary Card
       const scopeNames = { outside: 'Outside Only', inside: 'Inside Only', both: 'Both Sides (In & Out)' };
@@ -702,9 +815,10 @@
         custLine.classList.add('hidden');
       }
 
-      document.getElementById('summary-final-total').textContent = fmt(q.finalTotal);
+      document.getElementById('summary-final-total').textContent = fmtQuote(q.finalTotal);
       const freqLabels = {
         once: 'One-Time Visit',
+        annual: `Annual Plan (-${fmtShort(r.annualOff)}/visit)`,
         biannual: `Biannual Plan (-${fmtShort(r.biannualOff)}/visit)`,
         quarterly: `Quarterly Plan (-${fmtShort(r.quarterlyOff)}/visit)`
       };
@@ -733,7 +847,7 @@
       const minRow = document.getElementById('row-minimum-applied');
       if (q.minApplied) {
         minRow.classList.remove('hidden');
-        document.getElementById('summary-min-bump').textContent = fmt(r.basePrice);
+        document.getElementById('summary-min-bump').textContent = fmtShort(r.basePrice);
       } else {
         minRow.classList.add('hidden');
       }
@@ -741,38 +855,181 @@
       const discRow = document.getElementById('row-freq-discount');
       if (q.hasItems && q.activeDiscount > 0) {
         discRow.classList.remove('hidden');
-        document.getElementById('summary-discount-label').textContent =
-          state.frequency === 'biannual' ? 'Biannual Discount' : 'Quarterly Discount';
-        document.getElementById('summary-discount-amount').textContent = `-${fmt(q.activeDiscount)}`;
+        const discNames = { annual: 'Annual Discount', biannual: 'Biannual Discount', quarterly: 'Quarterly Discount' };
+        document.getElementById('summary-discount-label').textContent = discNames[state.frequency];
+        document.getElementById('summary-discount-amount').textContent = `-${fmtShort(q.activeDiscount)}`;
       } else {
         discRow.classList.add('hidden');
       }
 
       // Mobile sticky bar
-      const shortFreq = state.frequency === 'once' ? 'One-Time' : state.frequency === 'biannual' ? 'Biannual' : 'Quarterly';
+      const shortFreq = state.frequency === 'once' ? 'One-Time' :
+        state.frequency === 'annual' ? 'Annual' :
+        state.frequency === 'biannual' ? 'Biannual' : 'Quarterly';
       document.getElementById('mobile-bar-sub').textContent = `${shortFreq} • ${q.totalPanes} panes`;
-      document.getElementById('mobile-bar-total').textContent = fmt(q.finalTotal);
+      document.getElementById('mobile-bar-total').textContent = fmtQuote(q.finalTotal);
 
-      // History badge
+      // History badge & Sheet Sync pill
       document.getElementById('history-badge').textContent = state.history.length;
+      const syncPill = document.getElementById('sheet-sync-pill');
+      if (state.sheetUrl.trim()) {
+        syncPill.textContent = 'Sheet Sync: On';
+        syncPill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      } else {
+        syncPill.textContent = 'Sheet Sync: Off';
+        syncPill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400';
+      }
+    }
+
+    function getPresentSlides() {
+      const totalPanes = state.groundPanes + state.ladderPanes;
+      const hasTracksOrScreens = state.tracks > 0 || state.screens > 0;
+
+      const slides = [
+        {
+          id: 'custom',
+          pill: 'Current Quote',
+          title: state.customer.trim() || 'Your Custom Home Quote',
+          override: {}
+        },
+        {
+          id: 'outside',
+          pill: 'Outside Only',
+          title: 'Outside Only (Glass)',
+          override: { scope: 'outside', tracks: 0, screens: 0 }
+        },
+        {
+          id: 'both-glass',
+          pill: 'In & Out (Glass)',
+          title: 'Both Sides (Glass Only)',
+          override: { scope: 'both', tracks: 0, screens: 0 }
+        },
+        {
+          id: 'full-pkg',
+          pill: '+ Tracks & Screens',
+          title: 'Both Sides + Tracks & Screens',
+          override: {
+            scope: 'both',
+            tracks: hasTracksOrScreens ? state.tracks : totalPanes,
+            screens: hasTracksOrScreens ? state.screens : totalPanes
+          }
+        }
+      ];
+      return slides;
+    }
+
+    function renderPresentModal() {
+      const slides = getPresentSlides();
+      const idx = ((state.presentSlide % slides.length) + slides.length) % slides.length;
+      state.presentSlide = idx;
+      const slide = slides[idx];
+
+      const q = calculateQuote(slide.override);
+      const r = state.rates;
+      const scopeNames = { outside: 'Outside Only', inside: 'Inside Only', both: 'Inside & Outside' };
+
+      const extras = [];
+      if (q.tracks) extras.push(`${q.tracks} tracks`);
+      if (q.screens) extras.push(`${q.screens} screens`);
+      if (state.french) extras.push(`${state.french} French`);
+      if (state.hardWater) extras.push(`${state.hardWater} hard water`);
+
+      document.getElementById('present-subtitle').textContent = slide.title;
+      document.getElementById('present-big-price').textContent = fmtQuote(q.finalTotal);
+
+      const freqLabels = {
+        once: 'One-Time Visit',
+        annual: `Annual Plan (-${fmtShort(r.annualOff)}/visit)`,
+        biannual: `Biannual Plan (-${fmtShort(r.biannualOff)}/visit)`,
+        quarterly: `Quarterly Plan (-${fmtShort(r.quarterlyOff)}/visit)`
+      };
+      document.getElementById('present-big-freq').textContent = freqLabels[state.frequency];
+
+      document.getElementById('present-details').textContent =
+        `${scopeNames[q.scope]} • ${q.totalPanes} panes` + (extras.length ? ` • ${extras.join(', ')}` : '');
+
+      // Slide pills
+      document.getElementById('present-slide-pills').innerHTML = slides.map((s, i) => `
+        <button type="button" data-slide-idx="${i}"
+          class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${i === idx ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+          ${s.pill}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('[data-slide-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.presentSlide = Number(btn.dataset.slideIdx);
+          renderPresentModal();
+        });
+      });
+
+      const tiers = [
+        { key: 'once', name: 'One-Time Cleaning', sub: 'Standard single visit', price: q.onceTotal, badge: '' },
+        { key: 'annual', name: 'Annual Plan (1x/yr)', sub: `Save ${fmtShort(r.annualOff)} every visit`, price: q.annualTotal, badge: '' },
+        { key: 'biannual', name: 'Biannual Plan (2x/yr)', sub: `Save ${fmtShort(r.biannualOff)} every visit`, price: q.biannualTotal, badge: 'Popular' },
+        { key: 'quarterly', name: 'Quarterly Plan (4x/yr)', sub: `Save ${fmtShort(r.quarterlyOff)} every visit`, price: q.quarterlyTotal, badge: 'Best Value' }
+      ];
+
+      document.getElementById('present-tiers').innerHTML = tiers.map(t => {
+        const selected = t.key === state.frequency;
+        const atFloor = q.hasItems && t.price <= r.basePrice && t.key !== 'once';
+        return `
+          <button type="button" data-pick-freq="${t.key}"
+            class="w-full text-left p-3 rounded-2xl border-2 flex items-center justify-between transition ${selected ? 'border-sky-500 bg-sky-500/15' : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'}">
+            <div>
+              <div class="font-bold text-white text-sm flex items-center gap-2 flex-wrap">
+                ${t.name}
+                ${t.badge ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${t.key === 'quarterly' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'}">${t.badge}</span>` : ''}
+              </div>
+              <div class="text-xs ${t.key === 'once' ? 'text-slate-400' : 'text-emerald-400 font-semibold'}">
+                ${t.sub}${atFloor ? ` • ${fmtShort(r.basePrice)} min` : ''}
+              </div>
+            </div>
+            <div class="text-2xl font-black text-white">${fmtQuote(t.price)}</div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-pick-freq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.frequency = btn.dataset.pickFreq;
+          render();
+          renderPresentModal();
+        });
+      });
+    }
+
+    function openPresentModal() {
+      const q = calculateQuote();
+      if (!q.hasItems) {
+        showToast('Add panes first to present a quote');
+        return;
+      }
+      state.presentSlide = 0;
+      renderPresentModal();
+      document.getElementById('modal-present').classList.remove('hidden');
     }
 
     function buildShareText() {
-      const q = calculateQuote();
+      const slides = getPresentSlides();
+      const slide = document.getElementById('modal-present').classList.contains('hidden') ? slides[0] : slides[state.presentSlide];
+      const q = calculateQuote(slide.override);
       if (!q.hasItems) return 'Sightline Window Cleaning — Add panes to generate a quote.';
       const scopeNames = { outside: 'Outside Only', inside: 'Inside Only', both: 'Inside & Outside' };
+      const r = state.rates;
       const lines = [
         'Sightline Window Cleaning Quote',
         state.customer.trim() ? `Property: ${state.customer.trim()}` : null,
-        `Service: ${scopeNames[state.scope]} (${q.totalPanes} panes${state.ladderPanes ? `, incl. ${state.ladderPanes} ladder` : ''})`,
-        state.tracks ? `• Tracks & Sills: ${state.tracks}` : null,
-        state.screens ? `• Screens: ${state.screens}` : null,
+        `Service: ${scopeNames[q.scope]} (${q.totalPanes} panes${state.ladderPanes ? `, incl. ${state.ladderPanes} ladder` : ''})`,
+        q.tracks ? `• Tracks & Sills: ${q.tracks}` : null,
+        q.screens ? `• Screens: ${q.screens}` : null,
         state.french ? `• French Pane Windows: ${state.french}` : null,
         state.hardWater ? `• Hard Water Removal: ${state.hardWater}` : null,
         '',
-        `One-Time: ${fmt(q.onceTotal)}`,
-        `Biannual (-$${state.rates.biannualOff}/visit): ${fmt(q.biannualTotal)}`,
-        `Quarterly (-$${state.rates.quarterlyOff}/visit): ${fmt(q.quarterlyTotal)}`
+        `One-Time: ${fmtQuote(q.onceTotal)}`,
+        `Annual (-${fmtShort(r.annualOff)}/visit): ${fmtQuote(q.annualTotal)}`,
+        `Biannual (-${fmtShort(r.biannualOff)}/visit): ${fmtQuote(q.biannualTotal)}`,
+        `Quarterly (-${fmtShort(r.quarterlyOff)}/visit): ${fmtQuote(q.quarterlyTotal)}`
       ].filter(Boolean);
       return lines.join('\n');
     }
@@ -802,16 +1059,33 @@
       document.body.removeChild(ta);
     }
 
-    function saveQuoteToHistory() {
+    async function syncQuoteToSheet(customerName, quotedPrice, notes) {
+      const url = (state.sheetUrl || '').trim();
+      if (!url || !customerName) return null;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ customerName, quotedPrice, notes })
+        });
+        const data = await res.json();
+        return data;
+      } catch (err) {
+        return { ok: false };
+      }
+    }
+
+    async function saveQuoteToHistory() {
       const q = calculateQuote();
       if (!q.hasItems) {
         showToast('Add at least 1 pane or add-on first');
         return;
       }
+      const custName = state.customer.trim();
       const entry = {
         id: Date.now(),
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        customer: state.customer.trim() || 'Doorstep Quote',
+        customer: custName || 'Doorstep Quote',
         scope: state.scope,
         panes: q.totalPanes,
         frequency: state.frequency,
@@ -834,58 +1108,23 @@
         localStorage.setItem('sightline_history_v1', JSON.stringify(state.history));
       } catch (e) {}
       render();
-      showToast('Quote saved!');
-    }
 
-    function openPresentModal() {
-      const q = calculateQuote();
-      if (!q.hasItems) {
-        showToast('Add panes first to present a quote');
-        return;
+      if (state.sheetUrl.trim()) {
+        if (!custName) {
+          showToast('Saved locally — enter Customer Name to sync');
+          return;
+        }
+        showToast('Saving & syncing to Google Sheet...');
+        const notes = `${q.totalPanes} panes (${state.scope}, ${state.frequency})`;
+        const result = await syncQuoteToSheet(custName, q.finalTotal, notes);
+        if (result && result.ok) {
+          showToast(result.action === 'updated' ? `Updated ${custName} in Sheet!` : `Added ${custName} to Sheet!`);
+        } else {
+          showToast('Saved locally — Sheet sync failed');
+        }
+      } else {
+        showToast('Quote saved!');
       }
-      const scopeNames = { outside: 'Outside Only', inside: 'Inside Only', both: 'Inside & Outside' };
-      const extras = [];
-      if (state.tracks) extras.push(`${state.tracks} tracks`);
-      if (state.screens) extras.push(`${state.screens} screens`);
-      if (state.french) extras.push(`${state.french} French`);
-      if (state.hardWater) extras.push(`${state.hardWater} hard water`);
-
-      document.getElementById('present-subtitle').textContent = state.customer.trim() || 'Your Custom Home Quote';
-      document.getElementById('present-details').textContent =
-        `${scopeNames[state.scope]} • ${q.totalPanes} panes` + (extras.length ? ` • ${extras.join(', ')}` : '');
-
-      const tiers = [
-        { key: 'once', name: 'One-Time Cleaning', sub: 'Standard single visit', price: q.onceTotal, badge: '' },
-        { key: 'biannual', name: 'Biannual Plan (2x/yr)', sub: `Save $${state.rates.biannualOff} every visit`, price: q.biannualTotal, badge: 'Popular' },
-        { key: 'quarterly', name: 'Quarterly Plan (4x/yr)', sub: `Save $${state.rates.quarterlyOff} every visit`, price: q.quarterlyTotal, badge: 'Best Value' }
-      ];
-
-      document.getElementById('present-tiers').innerHTML = tiers.map(t => {
-        const selected = t.key === state.frequency;
-        return `
-          <button type="button" data-pick-freq="${t.key}"
-            class="w-full text-left p-3.5 rounded-2xl border-2 flex items-center justify-between transition ${selected ? 'border-sky-600 bg-sky-50' : 'border-slate-200 hover:border-slate-300'}">
-            <div>
-              <div class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                ${t.name}
-                ${t.badge ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${t.key === 'quarterly' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800'}">${t.badge}</span>` : ''}
-              </div>
-              <div class="text-xs ${t.key === 'once' ? 'text-slate-500' : 'text-emerald-600 font-semibold'}">${t.sub}</div>
-            </div>
-            <div class="text-xl font-extrabold text-slate-900">${fmt(t.price)}</div>
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('[data-pick-freq]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.frequency = btn.dataset.pickFreq;
-          render();
-          openPresentModal();
-        });
-      });
-
-      document.getElementById('modal-present').classList.remove('hidden');
     }
 
     function renderHistoryModal() {
@@ -894,14 +1133,14 @@
         container.innerHTML = '<p class="text-sm text-slate-400 text-center py-8">No saved quotes yet.</p>';
       } else {
         container.innerHTML = state.history.map((item, idx) => `
-          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2 hover:bg-slate-50">
+          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2 hover:border-slate-700">
             <div class="min-w-0">
-              <div class="text-sm font-bold text-slate-900 truncate">${item.customer}</div>
-              <div class="text-xs text-slate-500">${item.time} • ${item.panes} panes • ${item.frequency}</div>
+              <div class="text-sm font-bold text-white truncate">${item.customer}</div>
+              <div class="text-xs text-slate-400">${item.time} • ${item.panes} panes • ${item.frequency}</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span class="text-sm font-extrabold text-sky-700">${fmt(item.total)}</span>
-              <button type="button" data-load-history="${idx}" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold">Load</button>
+              <span class="text-sm font-extrabold text-sky-400">${fmtQuote(item.total)}</span>
+              <button type="button" data-load-history="${idx}" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-bold">Load</button>
             </div>
           </div>
         `).join('');
@@ -978,11 +1217,36 @@
     document.getElementById('btn-save-quote').addEventListener('click', saveQuoteToHistory);
     document.getElementById('present-save').addEventListener('click', saveQuoteToHistory);
 
-    // Modals
+    // Present Modal + Swipe Controls
     document.getElementById('btn-present').addEventListener('click', openPresentModal);
     document.getElementById('btn-mobile-present').addEventListener('click', openPresentModal);
     document.getElementById('close-present').addEventListener('click', () => document.getElementById('modal-present').classList.add('hidden'));
+    document.getElementById('present-prev').addEventListener('click', () => {
+      state.presentSlide -= 1;
+      renderPresentModal();
+    });
+    document.getElementById('present-next').addEventListener('click', () => {
+      state.presentSlide += 1;
+      renderPresentModal();
+    });
 
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const swipeArea = document.getElementById('present-swipe-area');
+    swipeArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    swipeArea.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        state.presentSlide += dx < 0 ? 1 : -1;
+        renderPresentModal();
+      }
+    }, { passive: true });
+
+    // Install & History Modals
     document.getElementById('btn-install-guide').addEventListener('click', () => document.getElementById('modal-install').classList.remove('hidden'));
     document.getElementById('close-install').addEventListener('click', () => document.getElementById('modal-install').classList.add('hidden'));
     document.getElementById('btn-install-ok').addEventListener('click', () => document.getElementById('modal-install').classList.add('hidden'));
@@ -997,11 +1261,61 @@
     });
 
     // Settings Modal
-    const rateKeys = ['oneSide', 'bothSides', 'ladderPct', 'basePrice', 'trackRate', 'screenRate', 'frenchRate', 'hardWaterRate', 'biannualOff', 'quarterlyOff'];
+    const rateKeys = ['oneSide', 'bothSides', 'ladderPct', 'basePrice', 'trackRate', 'screenRate', 'frenchRate', 'hardWaterRate', 'annualOff', 'biannualOff', 'quarterlyOff', 'roundStep'];
+    const APPS_SCRIPT_CODE = `function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Customers & Appointments') || ss.getSheets()[0];
+  const data = JSON.parse(e.postData.contents);
+  const name = (data.customerName || '').trim();
+  const price = Number(data.quotedPrice || 0);
+  const notes = data.notes || '';
+  if (!name) return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Missing name' })).setMimeType(ContentService.MimeType.JSON);
+
+  const values = sheet.getDataRange().getValues();
+  let headerRow = -1, nameCol = -1, priceCol = -1, dateCol = -1, statusCol = -1, notesCol = -1;
+  for (let r = 0; r < Math.min(values.length, 10); r++) {
+    for (let c = 0; c < values[r].length; c++) {
+      const h = String(values[r][c]).trim().toLowerCase();
+      if (h === 'customer name') nameCol = c;
+      if (h === 'quoted price') priceCol = c;
+      if (h === 'date added') dateCol = c;
+      if (h === 'appointment status') statusCol = c;
+      if (h === 'notes') notesCol = c;
+    }
+    if (nameCol !== -1 && priceCol !== -1) { headerRow = r; break; }
+  }
+  if (headerRow === -1) return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Columns not found' })).setMimeType(ContentService.MimeType.JSON);
+
+  for (let r = headerRow + 1; r < values.length; r++) {
+    if (String(values[r][nameCol]).trim().toLowerCase() === name.toLowerCase()) {
+      sheet.getRange(r + 1, priceCol + 1).setValue(price);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, action: 'updated', row: r + 1 })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+
+  const newRow = new Array(values[headerRow].length).fill('');
+  if (dateCol !== -1) newRow[dateCol] = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  newRow[nameCol] = name;
+  if (statusCol !== -1) newRow[statusCol] = 'Quoted';
+  newRow[priceCol] = price;
+  if (notesCol !== -1 && notes) newRow[notesCol] = notes;
+  sheet.appendRow(newRow);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, action: 'added' })).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    document.getElementById('btn-copy-apps-script').addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => showToast('Apps Script copied!')).catch(() => fallbackCopy(APPS_SCRIPT_CODE));
+      } else {
+        fallbackCopy(APPS_SCRIPT_CODE);
+      }
+    });
+
     document.getElementById('btn-settings').addEventListener('click', () => {
       rateKeys.forEach(k => {
         document.getElementById(`set-${k}`).value = state.rates[k];
       });
+      document.getElementById('set-sheetUrl').value = state.sheetUrl;
       document.getElementById('modal-settings').classList.remove('hidden');
     });
     document.getElementById('close-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.add('hidden'));
@@ -1011,7 +1325,11 @@
         const v = parseFloat(document.getElementById(`set-${k}`).value);
         if (!isNaN(v) && v >= 0) state.rates[k] = v;
       });
-      try { localStorage.setItem('sightline_rates_v1', JSON.stringify(state.rates)); } catch (e) {}
+      state.sheetUrl = (document.getElementById('set-sheetUrl').value || '').trim();
+      try {
+        localStorage.setItem('sightline_rates_v2', JSON.stringify(state.rates));
+        localStorage.setItem('sightline_sheet_url_v1', state.sheetUrl);
+      } catch (e) {}
       document.getElementById('modal-settings').classList.add('hidden');
       render();
       showToast('Pricing rules updated');
@@ -1022,7 +1340,7 @@
       rateKeys.forEach(k => {
         document.getElementById(`set-${k}`).value = state.rates[k];
       });
-      try { localStorage.setItem('sightline_rates_v1', JSON.stringify(state.rates)); } catch (e) {}
+      try { localStorage.setItem('sightline_rates_v2', JSON.stringify(state.rates)); } catch (e) {}
       render();
       showToast('Restored Sightline defaults');
     });
